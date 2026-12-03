@@ -16,16 +16,10 @@ a{color:inherit}
 header{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:16px;padding:18px 4vw;font-size:14px;background:linear-gradient(#0C1B24e6,#0C1B2400)}
 header nav{display:flex;gap:22px}
 header a{text-decoration:none}
-#journey{height:700vh;position:relative}
+#journey{height:1100vh;position:relative}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#stage canvas,#stage svg.layer{position:absolute;inset:0;width:100%;height:100%}
-#plan,#floor,#room{opacity:0;pointer-events:none;transform-origin:50% 50%}
-.bg{fill:var(--deep)}
-.ln{fill:none;stroke:var(--water);stroke-width:1.3;vector-effect:non-scaling-stroke}
-.bd{fill:#142a36;stroke:#86afc0;stroke-width:1.2;vector-effect:non-scaling-stroke}
-.hi{fill:#e8c4681f;stroke:var(--rice);stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-dasharray:1 1}
-svg text{fill:#a9c4ce;font-family:"Pretendard Variable",system-ui,sans-serif}
-svg text.on{fill:var(--rice);font-weight:700}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#iso,#lab{opacity:0;pointer-events:none}
 .scene{position:absolute;left:6vw;bottom:13vh;max-width:min(880px,88vw);opacity:0;visibility:hidden;text-shadow:0 2px 18px #0C1B24,0 0 4px #0C1B24}
 .scene h1,.scene h2{line-height:1.05}
 h1.en{font-size:clamp(34px,7.2vw,104px);font-weight:800;letter-spacing:-.02em}
@@ -60,7 +54,7 @@ dl{display:grid;grid-template-columns:9em 1fr;gap:14px 24px}
 dt{font-weight:700}
 #join{background:var(--rice);color:var(--deep);max-width:none}
 #join p{max-width:32em;margin-bottom:28px}
-@media(max-width:760px){#rail{display:none}.topic,dl{grid-template-columns:1fr}header nav{gap:12px}header .home{display:none}header{justify-content:flex-end}#skip{bottom:6vh}.scene{bottom:15vh}}
+@media(max-width:760px){.scene .chips{display:none}#rail{display:none}.topic,dl{grid-template-columns:1fr}header nav{gap:12px}header .home{display:none}header{justify-content:flex-end}#skip{bottom:6vh}.scene{bottom:15vh}}
 </style>
 </head>
 <body>
@@ -69,35 +63,8 @@ dt{font-weight:700}
 <div id="journey"><div id="stage">
   <canvas id="map" aria-hidden="true"></canvas>
 
-  <svg id="plan" class="layer" viewBox="240 215 460 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="S21-5동 주변 개략 배치도">
-    <rect class="bg" x="-2000" y="-2000" width="5000" height="5000" opacity=".9"/>
-    <path class="ln" d="M215 285L690 665M385 440L530 258M415 200L760 470M520 480L640 380"/>
-    <path class="bd" d="M290 392L380 462L358 492L268 422ZM428 396L512 462L490 490L406 424ZM362 228L440 290L426 308L348 246ZM300 262L352 303L322 340L270 299Z"/>
-    <path id="s215" class="hi" pathLength="1" d="M512 246L676 372L653 397L520 294L465 386L433 366L503 270L496 262Z"/>
-    <circle cx="457" cy="358" r="5" fill="#E8C468"/><circle id="pulse" cx="457" cy="358" r="11" fill="none" stroke="#E8C468"/>
-    <g font-size="9" text-anchor="middle"><text class="on" x="545" y="300">S21-5동</text><text x="462" y="448">S21-4동</text><text x="325" y="446">S21-3동</text><text x="392" y="268">S21-23동</text></g>
-  </svg>
-
-  <svg id="floor" class="layer" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="208호 연출용 도면">
-    <rect class="bg" x="-2000" y="-2000" width="5000" height="5000"/>
-    <path class="bd" d="M60 90H210V210H60ZM220 90H370V210H220ZM540 90H740V210H540ZM60 290H270V410H60ZM280 290H520V410H280ZM530 290H740V410H530Z"/>
-    <path class="hi" d="M380 90H530V210H380Z" style="stroke-dasharray:none"/>
-    <path class="ln" d="M60 250H740" stroke-dasharray="6 8"/>
-    <rect x="432" y="206" width="46" height="8" fill="#0C1B24"/>
-    <line id="door" x1="432" y1="210" x2="478" y2="210" stroke="#E8C468" stroke-width="5"/>
-    <text class="on" x="455" y="155" font-size="30" text-anchor="middle">208호</text>
-    <text x="60" y="68" font-size="15">S21-5동 2층 (실제 평면이 아닌 연출용 도면)</text>
-  </svg>
-
-  <svg id="room" class="layer" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-    <rect class="bg" x="-2000" y="-2000" width="5000" height="5000"/>
-    <path class="ln" d="M0 0L220 110H580L800 0M0 500L220 320H580L800 500M220 110V320M580 110V320"/>
-    <path class="bd" d="M262 140H378V215H262ZM422 140H538V215H422ZM240 262H400L394 276H246ZM400 262H560L554 276H406Z"/>
-    <path class="ln" d="M320 215V262M480 215V262M255 276V320M385 276V320M415 276V320M545 276V320"/>
-    <path d="M272 200q18-34 34-18t30-20 32-8" fill="none" stroke="#8DB79A" stroke-width="2.5"/>
-    <path d="M432 205h18v-22h-18zm24 0h18v-38h-18zm24 0h18v-50h-18zm24 0h18v-30h-18z" fill="#E8C468"/>
-  </svg>
-
+  <canvas id="iso" aria-hidden="true"></canvas>
+  <canvas id="lab" aria-hidden="true"></canvas>
   <div id="shade"></div>
   <div class="scene" data-a="0" data-b=".11">
     <h1 class="en">Rural Planning &amp; Resource Engineering Lab</h1>
@@ -112,19 +79,38 @@ dt{font-weight:700}
     <p>농업생명환경대학 지역건설공학과</p>
     <ul class="chips"><li>GeoAI</li><li>지리정보시스템(GIS)</li><li>원격탐사</li><li>공간분석</li></ul>
   </div>
-  <div class="scene" data-a=".53" data-b=".67">
+  <div class="scene" data-a=".53" data-b=".61">
     <h2>S21-5동</h2>
     <p>농업생명환경대학 건물. 노란 점을 따라 안으로 들어갑니다.</p>
   </div>
-  <div class="scene" data-a=".71" data-b=".83">
+  <div class="scene" data-a=".67" data-b=".75">
+    <h2>건물을 열면</h2>
+    <p>2층의 한 칸에 연구실이 있습니다.</p>
+  </div>
+  <div class="scene" data-a=".86" data-b=".92">
     <h2>2층 208호</h2>
-    <p>문이 열립니다.</p>
+    <p>벽의 화면 속으로 들어가 우리가 하는 연구를 봅니다.</p>
   </div>
-  <div class="scene" data-a=".88" data-b="1.01">
-    <h2>어서 오세요</h2>
-    <p>여기에서 데이터가 농촌의 다음 계획이 됩니다.</p>
+  <div class="scene" data-a="1.01" data-b="1.13">
+    <h2>저수지 모니터링</h2>
+    <p>위성영상과 지형자료로 저수지의 수면적과 저수량 변화를 추정합니다.</p>
+    <ul class="chips"><li>위성영상</li><li>수면 경계 추출</li><li>면적·저수량 추정</li></ul>
   </div>
-
+  <div class="scene" data-a="1.19" data-b="1.31">
+    <h2>취락지구 추출</h2>
+    <p>건물을 자동으로 찾아내고 농촌 취락의 경계를 추출합니다.</p>
+    <ul class="chips"><li>항공·위성영상</li><li>건물 탐지</li><li>취락 경계</li></ul>
+  </div>
+  <div class="scene" data-a="1.37" data-b="1.47">
+    <h2>인구 예측</h2>
+    <p>인구 변화와 이동을 공간 위에서 분석하고 앞으로의 흐름을 전망합니다.</p>
+    <ul class="chips"><li>인구·이동 자료</li><li>공간 분석</li><li>전망</li></ul>
+  </div>
+  <div class="scene" data-a="1.53" data-b="1.70">
+    <h2>빈집 탐지</h2>
+    <p>공간정보와 인공지능을 결합해 농촌의 빈집을 찾아내는 방법을 연구합니다.</p>
+    <ul class="chips"><li>공간정보</li><li>인공지능</li><li>빈집 후보</li></ul>
+  </div>
   <ol id="rail"></ol>
   <div id="scale"><i></i><span></span></div>
   <a id="skip" href="#research">연구 주제 바로 보기</a>
@@ -167,7 +153,7 @@ const url = (z,x,y) => CONFIG.vworldKey
 $('#attr').textContent = CONFIG.vworldKey ? '영상 브이월드(국토교통부)' : 'Imagery: Esri, Maxar, Earthstar Geographics, and the GIS User Community';
 
 const cv = $('#map'), cx = cv.getContext('2d'), cache = new Map();
-let W,H,view;
+let W,H,view,wallDirty=true;
 const merc = (lat,lon) => [(lon+180)/360, (1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2];
 const unmerc = (x,y) => [Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI, x*360-180];
 const T = merc(...CONFIG.target), S = merc(36.35,127.85);
@@ -175,7 +161,7 @@ const T = merc(...CONFIG.target), S = merc(36.35,127.85);
 function tile(z,x,y){
   const k = z+'/'+x+'/'+y;
   let im = cache.get(k);
-  if(!im){ im = new Image(); im.onload = () => dirty = true; im.src = url(z,x,y); cache.set(k,im); }
+  if(!im){ im = new Image(); im.onload = () => { dirty = true; wallDirty = true; }; im.src = url(z,x,y); cache.set(k,im); }
   return im.complete && im.naturalWidth ? im : null;
 }
 // [스크롤 위치, 확대수준]
@@ -240,51 +226,349 @@ function drawMap(p){
   $('#scale span').textContent = nice>=1000 ? nice/1000+' km' : nice+' m';
 }
 
-const names = ['연구실 이름','충청북도 청주','충북대학교','S21-5동','208호','연구실 안'];
+const names = ['연구실 이름','충청북도 청주','충북대학교','S21-5동','건물 안','208호','저수지','취락지구','인구','빈집'];
+const SPAN = 10/6;   // 스크롤 전체 길이 (위성 확대 구간을 1 로 봄)
 const scenes = all('.scene'), journey = $('#journey');
 scenes.forEach((el,i) => {
   const li = document.createElement('li'), b = document.createElement('button');
   b.textContent = names[i]; li.append(b); $('#rail').append(li);
-  const a = +el.dataset.a, end = Math.min(1,+el.dataset.b);
-  b.onclick = () => scrollTo({top:journey.offsetTop+(journey.offsetHeight-innerHeight)*(i?(a+end)/2:0), behavior:still?'auto':'smooth'});
+  const a = +el.dataset.a, end = Math.min(SPAN,+el.dataset.b);
+  b.onclick = () => scrollTo({top:journey.offsetTop+(journey.offsetHeight-innerHeight)*(i?(a*.35+end*.65)/SPAN:0), behavior:still?'auto':'smooth'});
 });
 const rail = all('#rail li');
 
-function render(p){
-  drawMap(p);
+function render(q){
+  const p = q*SPAN;
+  if(p<.64) drawMap(p);
+  drawInside(p);
   let cur = 0;
   scenes.forEach((el,i) => {
     const a=+el.dataset.a, b=+el.dataset.b;
-    const o = (i?seg(p,a-.025,a+.015):1) * (b>1?1:1-seg(p,b,b+.035));
+    const o = (i?seg(p,a-.025,a+.015):1) * (b>=SPAN?1:1-seg(p,b,b+.03));
     el.style.opacity = o; el.style.visibility = o>.01?'visible':'hidden';
     el.style.transform = still?'':`translateY(${(1-o)*24}px)`;
     if(p>=a-.02) cur = i;
   });
   rail.forEach((li,i)=>li.classList.toggle('cur',i===cur));
-  $('.chips').classList.toggle('go', p>.35 && p<.52);
-  const layer = (id,inA,inB,outA,outB,from,to) => {
-    const el = $(id), o = seg(p,inA,inB)*(outA?1-seg(p,outA,outB):1);
-    el.style.opacity = o;
-    el.style.transform = still?'':`scale(${from+(to-from)*seg(p,inA,outB||1)})`;
-  };
-  layer('#plan',.60,.64,.69,.73,.85,2.1);
-  layer('#floor',.69,.73,.84,.88,.9,1.7);
-  layer('#room',.84,.89,0,0,.92,1.12);
-  $('#s215').style.strokeDashoffset = 1-seg(p,.61,.66);
-  $('#door').setAttribute('transform',`rotate(${-80*seg(p,.75,.82)} 432 210)`);
+  scenes.forEach(el => { const c = el.querySelector('.chips'); if(c) c.classList.toggle('go', p>+el.dataset.a && p<+el.dataset.b+.02); });
   $('#scale').style.opacity = 1-seg(p,.58,.62);
-  $('#attr').style.opacity = .65*(1-seg(p,.62,.7));
-  $('#skip').style.display = p>.93?'none':'';
+  $('#attr').style.opacity = .65*(p<.8 ? 1-seg(p,.6,.64) : seg(p,.99,1.01)*(1-seg(p,1.49,1.52)));
+  $('#skip').style.display = p>1.6?'none':'';
+}
+
+// ===== 건물 안 장면 =====
+const WATER = [[[36.85979,127.39577],[36.86003,127.39547],[36.85986,127.39457],[36.85986,127.39251],[36.86006,127.39178],[36.86051,127.39131],[36.86051,127.39109],[36.86106,127.39032],[36.86119,127.38985],[36.86157,127.38955],[36.86341,127.38669],[36.86372,127.38669],[36.86396,127.38643],[36.86533,127.38583],[36.8665,127.38566],[36.86708,127.3854],[36.86741,127.3844],[36.86767,127.38416],[36.86789,127.38444],[36.86792,127.38633],[36.86832,127.38631],[36.86892,127.38684],[36.86902,127.38822],[36.86883,127.38845],[36.86852,127.38824],[36.86798,127.38819],[36.86691,127.38879],[36.8664,127.38849],[36.86571,127.38854],[36.86542,127.38873],[36.86538,127.3892],[36.86519,127.38944],[36.86485,127.38918],[36.86423,127.38931],[36.86325,127.39264],[36.86329,127.39371],[36.8637,127.39414],[36.86356,127.39461],[36.86319,127.39504],[36.86379,127.3951],[36.8643,127.39463],[36.86458,127.3948],[36.86489,127.39472],[36.86507,127.39495],[36.86518,127.39555],[36.86547,127.39588],[36.86581,127.39588],[36.86646,127.39506],[36.86669,127.39534],[36.86655,127.39654],[36.86708,127.39673],[36.86753,127.39669],[36.86786,127.39611],[36.8682,127.39409],[36.86852,127.39373],[36.8687,127.39369],[36.86889,127.39392],[36.86882,127.39543],[36.8689,127.39558],[36.86921,127.39558],[36.86993,127.39485],[36.87079,127.39437],[36.87155,127.39356],[36.87177,127.39401],[36.8718,127.39521],[36.87155,127.39549],[36.87079,127.39549],[36.87017,127.39575],[36.86952,127.39665],[36.86894,127.39682],[36.86878,127.39731],[36.86822,127.39776],[36.86786,127.39839],[36.86798,127.39901],[36.86904,127.39939],[36.86889,127.39903],[36.86914,127.39875],[36.8698,127.39905],[36.87005,127.39937],[36.87002,127.40032],[36.86964,127.40075],[36.86995,127.40105],[36.87019,127.40195],[36.87041,127.40201],[36.87062,127.4024],[36.87089,127.4024],[36.87131,127.40206],[36.87182,127.4021],[36.87261,127.40098],[36.87306,127.40068],[36.87337,127.40021],[36.87362,127.40049],[36.87362,127.40092],[36.87395,127.40094],[36.87443,127.40034],[36.87484,127.40038],[36.87546,127.40008],[36.87584,127.40008],[36.87635,127.39965],[36.87714,127.39961],[36.87742,127.39982],[36.87773,127.39982],[36.8781,127.3997],[36.87838,127.39935],[36.87862,127.39978],[36.87889,127.3997],[36.87937,127.39987],[36.87994,127.401],[36.88042,127.40135],[36.88045,127.40169],[36.87989,127.40218],[36.87834,127.40206],[36.87803,127.4018],[36.87666,127.40176],[36.87621,127.40193],[36.87508,127.403],[36.87457,127.40296],[36.87371,127.40343],[36.8734,127.40343],[36.87194,127.40474],[36.8718,127.40594],[36.87208,127.40628],[36.87208,127.40658],[36.8718,127.40684],[36.8718,127.40727],[36.87153,127.4077],[36.87153,127.408],[36.87122,127.40834],[36.87062,127.40978],[36.86914,127.40944],[36.86887,127.40888],[36.86839,127.40939],[36.86756,127.40939],[36.86732,127.40974],[36.867,127.40912],[36.86657,127.40896],[36.86638,127.40856],[36.8666,127.40828],[36.86719,127.40811],[36.86825,127.40832],[36.8683,127.40778],[36.86816,127.40753],[36.8682,127.40693],[36.8672,127.40581],[36.86743,127.40557],[36.86887,127.40618],[36.86902,127.40611],[36.86889,127.40547],[36.86847,127.40508],[36.8681,127.40405],[36.86784,127.40399],[36.86732,127.40317],[36.8665,127.40291],[36.86624,127.40294],[36.86583,127.40414],[36.86523,127.40502],[36.86499,127.40523],[36.86461,127.40527],[36.86456,127.40568],[36.86437,127.40592],[36.86399,127.40592],[36.86344,127.40515],[36.863,127.40532],[36.86246,127.40469],[36.86246,127.40371],[36.86164,127.40246],[36.86154,127.40096],[36.86113,127.40066],[36.86109,127.39989],[36.86075,127.39916],[36.8604,127.3974],[36.86016,127.3971],[36.86027,127.39697],[36.86016,127.39624],[36.85979,127.39577]],[[36.86916,127.38749],[36.86916,127.38701],[36.86938,127.38673],[36.8698,127.38669],[36.87065,127.38613],[36.87185,127.38502],[36.87268,127.3839],[36.87309,127.38369],[36.8734,127.38382],[36.87385,127.38339],[36.87464,127.38313],[36.87628,127.38176],[36.8769,127.38163],[36.87769,127.38116],[36.87917,127.37961],[36.87982,127.37965],[36.88001,127.37989],[36.87973,127.38023],[36.8797,127.38053],[36.8791,127.38128],[36.87893,127.38116],[36.8785,127.38143],[36.87864,127.38191],[36.87845,127.38214],[36.8779,127.38244],[36.87673,127.3836],[36.87597,127.38403],[36.87551,127.38457],[36.87548,127.38513],[36.87582,127.38585],[36.87563,127.38613],[36.87515,127.38566],[36.8752,127.38607],[36.87501,127.38631],[36.87436,127.38635],[36.87405,127.38656],[36.87383,127.38616],[36.87422,127.38579],[36.87445,127.38581],[36.87402,127.38566],[36.87357,127.38626],[36.87331,127.38637],[36.87304,127.38731],[36.87285,127.38755],[36.87151,127.38824],[36.871,127.38871],[36.87034,127.38854],[36.8699,127.38875],[36.86966,127.38849],[36.86942,127.38849],[36.86923,127.38826],[36.86916,127.38749]]];
+const iso = $('#iso'), ix = iso.getContext('2d'), lab = $('#lab'), lx = lab.getContext('2d');
+const COL = {deep:'#0C1B24', gold:'#E8C468', field:'#8DB79A', water:'#5E8CA0', paper:'#EEF3EF'};
+const lerp = (a,b,t) => a+(b-a)*t;
+const wide = () => W>760;
+const focus = () => wide() ? [W*.62,H*.46] : [W*.5,H*.36];
+
+function tiles(g, lat, lon, z, fx, fy, shade){
+  const c = merc(lat,lon), zi = Math.floor(z);
+  g.fillStyle = COL.deep; g.fillRect(0,0,W,H);
+  for(const lv of [Math.max(6,zi-3), zi]){
+    const size = 256*Math.pow(2,z-lv), n = 2**lv, ox = c[0]*n*size-fx, oy = c[1]*n*size-fy;
+    for(let x=Math.floor(ox/size); x<=Math.floor((ox+W)/size); x++)
+      for(let y=Math.floor(oy/size); y<=Math.floor((oy+H)/size); y++){
+        const im = tile(lv,x,y);
+        if(im) g.drawImage(im, x*size-ox, y*size-oy, size+.6, size+.6);
+      }
+  }
+  g.fillStyle = `rgba(12,27,36,${shade})`; g.fillRect(0,0,W,H);
+  const n = 256*2**z;
+  return (la,lo) => { const m = merc(la,lo); return [(m[0]-c[0])*n+fx, (m[1]-c[1])*n+fy]; };
+}
+function path(g, pts, close=true){ g.beginPath(); pts.forEach(([x,y],i)=> i?g.lineTo(x,y):g.moveTo(x,y)); if(close) g.closePath(); }
+function poly(g, pts, fill, stroke, lw=1){ path(g,pts); if(fill){g.fillStyle=fill; g.fill();} if(stroke){g.strokeStyle=stroke; g.lineWidth=lw; g.stroke();} }
+function label(g, text, x, y, bg=COL.gold, fg=COL.deep){
+  g.font = '700 14px "Pretendard Variable",system-ui,sans-serif';
+  const w = g.measureText(text).width+22;
+  g.fillStyle = bg; g.beginPath(); g.roundRect(x-w/2,y-15,w,30,15); g.fill();
+  g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text,x,y+1);
+}
+
+// 건물 입체 단면. 외곽은 위성영상의 S21-5동 지붕 윤곽, 층 안 칸막이는 연출
+function drawBuilding(u){
+  ix.clearRect(0,0,W,H);
+  const bg = ix.createRadialGradient(W*.65,H*.4,0,W*.65,H*.4,Math.max(W,H));
+  bg.addColorStop(0,'#17313f'); bg.addColorStop(1,'#08141b'); ix.fillStyle = bg; ix.fillRect(0,0,W,H);
+  const rise = seg(u,.60,.67), open = seg(u,.66,.74), dive = seg(u,.76,.85);
+  const ang = lerp(0,.62,seg(u,.60,.78)), ca = Math.cos(ang), sa = Math.sin(ang), tilt = .56;
+  const mid = [62,-48];
+  const rot = (x,y) => [(x-mid[0])*ca-(y-mid[1])*sa, (x-mid[0])*sa+(y-mid[1])*ca];
+  const base = Math.min((wide()?W*.6:W*.92)/280, H*.62/215);
+  const s = base*(1+2.1*dive);
+  const [fx,fy] = focus();
+  const dot = rot(2,-8);
+  const cxw = lerp(0,dot[0],dive), cyw = lerp(0,dot[1]*tilt - (26+34*open),dive) + lerp(-36,0,dive);
+  const P = (x,y,z) => { const r = rot(x,y); return [fx+(r[0]-cxw)*s, fy+(r[1]*tilt-z-cyw)*s]; };
+  // 바닥 격자
+  ix.strokeStyle = 'rgba(94,140,160,.22)'; ix.lineWidth = 1;
+  for(let i=-200;i<=320;i+=26){ path(ix,[P(i,-230,-6),P(i,140,-6)],false); ix.stroke(); }
+  for(let j=-230;j<=140;j+=26){ path(ix,[P(-200,j,-6),P(320,j,-6)],false); ix.stroke(); }
+  const FH = 24*rise, gap = 34*open;
+  const floor = (n, alpha, hi) => {
+    const z0 = (n-1)*(FH+gap), z1 = z0 + (n===2 ? lerp(FH,5,open) : FH);
+    ix.save(); ix.globalAlpha = alpha;
+    const walls = ROOF.map((p,i)=>[p,ROOF[(i+1)%ROOF.length]])
+      .sort((a,b)=> (rot(...a[0])[1]+rot(...a[1])[1]) - (rot(...b[0])[1]+rot(...b[1])[1]));
+    for(const [a,b] of walls){
+      const q = [P(...a,z0),P(...b,z0),P(...b,z1),P(...a,z1)];
+      const light = Math.abs(Math.cos(Math.atan2(b[1]-a[1],b[0]-a[0])+ang));
+      poly(ix,q, hi?`rgb(${150+40*light},${122+34*light},${60+20*light})`:`rgb(${24+22*light},${52+34*light},${66+38*light})`, 'rgba(170,205,218,.55)', 1);
+      const len = Math.hypot(b[0]-a[0],b[1]-a[1]);
+      if(z1-z0>12 && len>30){            // 창문
+        const k = Math.floor(len/15);
+        for(let i=0;i<k;i++){
+          const w = t => [lerp(a[0],b[0],t),lerp(a[1],b[1],t)];
+          const t0 = (i+.2)/k, t1 = (i+.8)/k;
+          poly(ix,[P(...w(t0),z0+7),P(...w(t1),z0+7),P(...w(t1),z1-6),P(...w(t0),z1-6)], hi?'rgba(255,236,180,.85)':'rgba(150,200,220,.28)');
+        }
+      }
+    }
+    poly(ix, ROOF.map(([x,y])=>P(x,y,z1)), hi?'#2f3a30':'#1b3543', hi?COL.gold:'rgba(170,205,218,.8)', hi?2.5:1.2);
+    ix.restore();
+    return z1;
+  };
+  floor(1,1,false);
+  const z2 = floor(2,1,open>.05);
+  if(open>.05){                         // 2층 내부
+    ix.save(); ix.globalAlpha = open;
+    ix.strokeStyle = 'rgba(232,196,104,.55)'; ix.lineWidth = 1.4;
+    const line = (a,b) => { path(ix,[P(...a,z2),P(...b,z2)],false); ix.stroke(); };
+    line([-14,3],[28,-80]); line([60,-96],[172,-6]);
+    for(let i=1;i<6;i++){ const t=i/6; line([lerp(60,172,t),lerp(-96,-6,t)],[lerp(52,166,t),lerp(-80,12,t)]); }
+    for(let i=1;i<5;i++){ const t=i/5; line([lerp(-14,28,t),lerp(3,-80,t)],[lerp(-30,16,t),lerp(-5,-86,t)]); }
+    // 208호
+    const room = [[-20,-6],[-4,-34],[12,-24],[-3,4]];
+    const up = 3+4*seg(u,.74,.8);
+    poly(ix, room.map(([x,y])=>P(x,y,z2+up)), 'rgba(232,196,104,.9)', '#fff3cf', 2);
+    ix.restore();
+  }
+  floor(3, 1-.84*open, false);
+  if(open>.4 && dive<.6){
+    const a = open*(1-seg(u,.77,.81));
+    ix.globalAlpha = a;
+    const p = P(-4,-14,z2+10), t = [Math.max(62,p[0]-90), p[1]-70];
+    ix.strokeStyle = COL.gold; ix.lineWidth = 1.5; path(ix,[p,t],false); ix.stroke();
+    label(ix,'2층 208호', t[0], t[1]-14);
+    ix.globalAlpha = 1;
+  }
+}
+
+// 208호 입체 모형. 벽의 큰 화면에 저수지 위성영상
+const wallShot = document.createElement('canvas');
+function drawRoom(u){
+  const zoom = seg(u,.93,1.0);
+  const W0 = 300, D = 240, HT = 130;
+  const base = Math.min((wide()?W*.58:W*.96)/480, H*.66/380);
+  const [fx,fy] = focus();
+  const S = {x0:62, x1:222, z0:44, z1:114};            // 큰 화면
+  const sw = S.x1-S.x0, sh = S.z1-S.z0;
+  const iso0 = (x,y,z) => [(x-y)*.866, (x+y)*.5-z];
+  const roomC = iso0(W0/2,D/2,40), scrC = iso0((S.x0+S.x1)/2,0,(S.z0+S.z1)/2);
+  const s = base*(1+.08*seg(u,.85,.93));
+  ix.clearRect(0,0,W,H);
+  const bg = ix.createRadialGradient(fx,fy,0,fx,fy,Math.max(W,H));
+  bg.addColorStop(0,'#17313f'); bg.addColorStop(1,'#08141b'); ix.fillStyle = bg; ix.fillRect(0,0,W,H);
+  const P = (x,y,z) => { const p = iso0(x,y,z); return [fx+(p[0]-roomC[0])*s, fy+(p[1]-roomC[1])*s]; };
+  const box = (x,y,z,w,d,h,top,left,right) => {
+    poly(ix,[P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x,y+d,z+h)],left);
+    poly(ix,[P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x+w,y,z+h)],right);
+    poly(ix,[P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)],top);
+  };
+  // 바닥, 벽
+  box(-8,-8,-14,W0+8,D+8,14,'#24424f','#10222c','#0d1c25');
+  ix.strokeStyle = 'rgba(160,195,205,.12)'; ix.lineWidth = 1;
+  for(let i=30;i<W0;i+=30){ path(ix,[P(i,0,0),P(i,D,0)],false); ix.stroke(); }
+  box(-8,-8,0,W0+8,8,HT,'#6f95a6','#1d3a49','#142c38');
+  box(-8,0,0,8,D,HT,'#6f95a6','#142c38','#193442');
+  // 창문
+  for(const y of [34,116]){
+    poly(ix,[P(0,y,46),P(0,y+62,46),P(0,y+62,108),P(0,y,108)],'#a9cfd9','#dcecef',2);
+    path(ix,[P(0,y+31,46),P(0,y+31,108)],false); ix.strokeStyle='#dcecef'; ix.stroke();
+    poly(ix,[P(0,y+8,0),P(0,y+60,0),P(78,y+96,0),P(78,y+44,0)],'rgba(200,230,235,.07)');
+  }
+  // 큰 화면
+  poly(ix,[P(S.x0-4,1,S.z0-4),P(S.x1+4,1,S.z0-4),P(S.x1+4,1,S.z1+4),P(S.x0-4,1,S.z1+4)],'#050b0f',COL.gold,2);
+  const o = P(S.x0,1.5,S.z1);
+  const screen = () => { ix.save(); ix.transform(.866*s,.5*s,0,s,o[0],o[1]); ix.drawImage(wallShot,0,0,sw,sh); ix.restore(); };
+  screen();
+  // 책상
+  const desk = (x,y,hue) => {
+    for(const [dx,dy] of [[3,3],[60,3],[3,29],[60,29]]) box(x+dx,y+dy,0,3,3,30,'#0f232d','#0f232d','#0b1a22');
+    box(x,y,30,66,35,4,'#d9c9a3','#a8956c','#8e7d59');
+    box(x+30,y+8,34,6,4,9,'#101d25','#101d25','#0a141a');
+    box(x+14,y+8,43,38,3,25,'#0a141a','#0a141a','#0a141a');
+    poly(ix,[P(x+16,y+11.2,45),P(x+50,y+11.2,45),P(x+50,y+11.2,66),P(x+16,y+11.2,66)],hue);
+    box(x+20,y+20,34,26,9,1.6,'#33505d','#22363f','#1b2c34');
+    box(x+24,y+44,16,22,22,5,'#E8C468','#b79a50','#9d8444');
+    box(x+24,y+63,21,22,4,28,'#E8C468','#b79a50','#9d8444');
+    box(x+33,y+53,0,4,4,16,'#0f232d','#0f232d','#0b1a22');
+  };
+  desk(36,42,'#5E8CA0'); desk(150,42,'#8DB79A'); desk(36,140,'#8DB79A'); desk(150,140,'#5E8CA0');
+  // 책장, 화분
+  box(262,6,0,32,20,86,'#a8956c','#6f6046','#594d38');
+  for(let z=10;z<80;z+=22) for(let i=0;i<6;i++) box(265+i*4.6,24,z,3.4,3,13+(i*7+z)%5,'#cfd9d6',['#8DB79A','#E8C468','#5E8CA0'][(i+z)%3],'#27414c');
+  box(262,196,0,22,22,18,'#c07a5a','#975c42','#7c4b36');
+  for(const [dx,dy,z,r] of [[11,11,40,17],[4,14,30,11],[17,6,31,12]]){
+    const p = P(262+dx,196+dy,z); ix.fillStyle = '#5f9473'; ix.beginPath(); ix.arc(...p,r*s*.8,0,7); ix.fill();
+  }
+  if(u<.93){ const p = P((S.x0+S.x1)/2,0,HT+16); ix.globalAlpha = seg(u,.86,.9); label(ix,'208호 (연출용 모형)',p[0],Math.max(80,p[1])); ix.globalAlpha = 1; }
+  // 화면 속으로 들어가기
+  if(zoom>0){
+    const p = P((S.x0+S.x1)/2,1.5,(S.z0+S.z1)/2);
+    const end = Math.max(W/sw, H/sh);
+    const k = lerp(s,end,zoom);
+    ix.save();
+    ix.transform(lerp(.866,1,zoom)*k, lerp(.5,0,zoom)*k, 0, k, lerp(p[0],W/2,zoom), lerp(p[1],H/2,zoom));
+    ix.drawImage(wallShot,-sw/2,-sh/2,sw,sh);
+    ix.restore();
+  }
+}
+function paintWall(){
+  wallShot.width = 640; wallShot.height = 280;
+  const g = wallShot.getContext('2d'), keepW = W, keepH = H;
+  W = 640; H = 280;
+  const to = tiles(g, ...RES_C, 13.4, 320, 140, .12);
+  WATER.forEach(w => poly(g, w.map(p=>to(...p)), 'rgba(80,200,230,.28)', '#7fe3ff', 2));
+  W = keepW; H = keepH;
+}
+
+// ===== 연구 화면 =====
+const all_w = WATER.flat();
+const mid = i => (Math.min(...all_w.map(p=>p[i]))+Math.max(...all_w.map(p=>p[i])))/2;
+const RES_C = [mid(0), mid(1)];
+
+function reservoir(g,t){
+  const z = 15 + Math.log2((wide()?Math.min(W*.42,H*.72):W*.86)/620);
+  const to = tiles(g, ...RES_C, z, ...focus(), .3);
+  const d = seg(t,.05,.6);
+  WATER.forEach(w => {
+    const pts = w.map(p=>to(...p));
+    let len = 0; pts.forEach((p,i)=>{ const q=pts[(i+1)%pts.length]; len+=Math.hypot(q[0]-p[0],q[1]-p[1]); });
+    poly(g,pts,`rgba(70,190,230,${.38*seg(t,.4,.75)})`);
+    g.save(); g.setLineDash([len*d,len]); path(g,pts); g.strokeStyle='#8be9ff'; g.lineWidth=2.5; g.shadowColor='#8be9ff'; g.shadowBlur=12; g.stroke(); g.restore();
+  });
+  if(t>.55){ const f = focus(); label(g,'영상에서 뽑은 수면 경계 (예시)', f[0], Math.max(84, f[1]-Math.min(H*.34,W*.4))); }
+}
+
+// 마을 취락 경계: 중심에서의 화소 거리 (확대수준 17, 눈으로 그린 예시)
+const VIL_C = [36.5605,127.5605];
+const VIL = [
+  [[165,175],[225,140],[256,190],[250,300],[298,385],[300,470],[304,540],[232,642],[178,642],[88,575],[84,530],[150,500],[155,400],[165,300],[192,240]],
+  [[455,422],[520,382],[625,368],[700,340],[728,378],[655,425],[622,482],[560,525],[448,552],[368,545],[362,498],[420,492],[470,468]]
+];
+function village(g,t){
+  const fit = wide()?Math.min(W*.5/700,H*.75/540):W*.94/680;
+  const z = 17 + Math.log2(fit);
+  const [fx,fy] = focus();
+  tiles(g, ...VIL_C, z, fx+(500-390)*fit, fy-(390-350)*fit, .22);
+  const to = ([x,y]) => [fx+(x-390)*fit, fy+(y-390)*fit];
+  VIL.forEach((v,i) => {
+    const pts = v.map(to), d = seg(t,.1+i*.2,.5+i*.2);
+    poly(g,pts,`rgba(232,196,104,${.26*d})`);
+    g.save(); g.globalAlpha = d; g.setLineDash([10,7]); g.lineDashOffset = -t*80; path(g,pts); g.strokeStyle=COL.gold; g.lineWidth=3; g.stroke(); g.restore();
+  });
+  if(t>.6){ const p = to([210,150]); label(g,'취락 경계 (예시)', Math.max(100,p[0]), Math.max(84,p[1]-22)); }
+}
+
+const REGION_C = [36.74,127.72];
+function population(g,t){
+  const z = Math.log2((wide()?Math.min(W*.5,H*.9):W*.95)/256*360/1.7);
+  const [fx,fy] = focus();
+  tiles(g, ...REGION_C, z, fx, fy, .5);
+  const R = wide()?Math.min(W*.24,H*.38):W*.44, r = R/9;
+  for(let j=-8;j<=8;j++) for(let i=-9;i<=9;i++){
+    const x = fx+(i+(j&1)*.5)*r*1.15, y = fy+j*r;
+    const dist = Math.hypot(x-fx,y-fy)/R; if(dist>1) continue;
+    const h = .5+.5*Math.sin(i*1.7+j*.9)*Math.cos(j*1.3-i*.4);
+    const city = Math.exp(-((i+2)**2+(j-1)**2)/10);
+    const change = Math.sin(t*3.1)*(city-.35);
+    const rad = r*.46*clamp(.25+.5*h+.6*city+.5*change*seg(t,.2,.8), .12, 1)*(1-.35*dist*dist);
+    g.fillStyle = change>0 ? `rgba(232,196,104,${.55+.35*city})` : 'rgba(94,170,200,.7)';
+    g.beginPath(); g.arc(x,y,rad,0,7); g.fill();
+  }
+  label(g,'개념도 (실제 인구 수치 아님)', fx, Math.max(84,fy-R-14));
+}
+
+// 빈집: 특정 주택이 드러나지 않도록 가상의 마을로 그림
+function vacant(g,t){
+  const [fx,fy] = focus();
+  g.fillStyle = '#10252c'; g.fillRect(0,0,W,H);
+  const s = wide()?Math.min(W*.5/520,H*.7/330):W*.96/500;
+  const P = (x,y,z=0) => [fx+(x-y)*.866*s, fy+((x+y)*.5-z-170)*s];
+  const rect = (x,y,w,d,fill) => poly(g,[P(x,y),P(x+w,y),P(x+w,y+d),P(x,y+d)],fill);
+  rect(0,0,340,340,'#2c4a3a');
+  for(let i=0;i<4;i++) rect(8+i*30,232,26,100, i%2?'#4b6b45':'#5d7a4c');
+  rect(0,104,340,20,'#6d7a7c'); rect(0,214,340,14,'#6d7a7c'); rect(154,0,18,340,'#6d7a7c');
+  const houses = [[28,26],[92,40],[196,22],[266,50],[40,142],[100,160],[200,138],[272,152],[196,250],[262,262]];
+  const empty = new Set([1,6,9]);
+  const sweep = lerp(-20,700,seg(t,.1,.75));
+  houses.map((h,i)=>[h,i]).sort((a,b)=>a[0][0]+a[0][1]-b[0][0]-b[0][1]).forEach(([[x,y],i]) => {
+    const w=46, d=36, h=24, hit = empty.has(i) && sweep > x+y+40;
+    rect(x+8,y+10,w+8,d+4,'rgba(0,0,0,.22)');
+    poly(g,[P(x,y+d),P(x+w,y+d),P(x+w,y+d,h),P(x,y+d,h)],'#d8d2c0');
+    poly(g,[P(x+w,y),P(x+w,y+d),P(x+w,y+d,h),P(x+w,y+d/2,h+16),P(x+w,y,h)],'#aaa493');
+    const roof = ['#4f7f9c','#a85a48','#6c6f73'][i%3];
+    poly(g,[P(x-3,y-2,h-1),P(x+w+3,y-2,h-1),P(x+w+3,y+d/2,h+17),P(x-3,y+d/2,h+17)],hit?'#8d7840':roof);
+    poly(g,[P(x-3,y+d/2,h+17),P(x+w+3,y+d/2,h+17),P(x+w+3,y+d+3,h-1),P(x-3,y+d+3,h-1)],hit?'#c5a755':roof,'rgba(255,255,255,.18)');
+    poly(g,[P(x+18,y+d),P(x+28,y+d),P(x+28,y+d,15),P(x+18,y+d,15)],'#3c3326');
+    if(hit){
+      g.save(); g.setLineDash([7,5]); poly(g,[P(x-12,y-12),P(x+w+12,y-12),P(x+w+12,y+d+12),P(x-12,y+d+12)],null,COL.gold,2.5); g.restore();
+      const p = P(x+w/2,y+d/2,h+44); label(g,'빈집 후보',p[0],p[1]);
+    }
+  });
+  if(sweep>0 && sweep<660){
+    const a = clamp(sweep,0,340), b = clamp(sweep-340,0,340);
+    path(g,[P(a,sweep-a,2),P(b,sweep-b,2)],false); g.strokeStyle='#8be9ff'; g.lineWidth=3; g.shadowColor='#8be9ff'; g.shadowBlur=18; g.stroke(); g.shadowBlur=0;
+  }
+  label(g,'가상의 마을', fx, Math.min(H-40, fy+190*s));
+}
+
+// [시작, 끝, 그리는 함수]
+const RESEARCH = [[.97,1.16,reservoir],[1.16,1.34,village],[1.34,1.50,population],[1.50,1.70,vacant]];
+const buf = document.createElement('canvas');
+
+function drawInside(u){
+  const isoOn = seg(u,.595,.63);
+  iso.style.opacity = isoOn*(1-seg(u,.99,1.02));
+  if(u>.59 && u<1.02){
+    if(u<.85) drawBuilding(u);
+    else drawRoom(u);
+    if(u>.815 && u<.885){                 // 건물에서 방으로 넘어갈 때 잠깐 어둡게
+      ix.fillStyle = `rgba(8,20,27,${1-Math.abs(u-.85)/.035})`; ix.fillRect(0,0,W,H);
+    }
+  }
+  lab.style.opacity = seg(u,.975,1.0);
+  if(u>.96){
+    let i = RESEARCH.findIndex(r=>u<r[1]); if(i<0) i = RESEARCH.length-1;
+    const [a,b,fn] = RESEARCH[i];
+    lx.save(); fn(lx, clamp((u-a)/(b-a))); lx.restore();
+    const fade = i ? 1-seg(u,a,a+.025) : 0;           // 앞 장면과 겹쳐 넘기기
+    if(fade>0){
+      const prev = RESEARCH[i-1][2], g = buf.getContext('2d');
+      g.save(); prev(g,1); g.restore();
+      lx.globalAlpha = fade; lx.drawImage(buf,0,0,W,H); lx.globalAlpha = 1;
+    }
+  }
+}
+function sizeInside(){
+  const d = Math.min(devicePixelRatio||1,2);
+  for(const c of [iso,lab,buf]){ c.width = W*d; c.height = H*d; c.getContext('2d').setTransform(d,0,0,d,0,0); }
+  paintWall();
 }
 
 let target=0, now=0, dirty=true;
 function onScroll(){ target = clamp((scrollY-journey.offsetTop)/(journey.offsetHeight-innerHeight)); dirty=true; }
 function resize(){
   const d = Math.min(devicePixelRatio||1,2);
-  W = cv.clientWidth; H = cv.clientHeight; cv.width=W*d; cv.height=H*d; cx.setTransform(d,0,0,d,0,0); onScroll();
+  W = cv.clientWidth; H = cv.clientHeight; cv.width=W*d; cv.height=H*d; cx.setTransform(d,0,0,d,0,0); sizeInside(); onScroll();
 }
 function loop(){
   const diff = target-now;
+  if(wallDirty && now*SPAN>.7){ wallDirty = false; paintWall(); dirty = true; }
   if(dirty || Math.abs(diff)>.0003){
     dirty=false; now = still||Math.abs(diff)<.0003 ? target : now+diff*.14; render(now);
   }
