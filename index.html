@@ -16,6 +16,11 @@ a{color:inherit}
 header{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:16px;padding:18px 4vw;font-size:14px;background:linear-gradient(#0C1B24e6,#0C1B2400)}
 header nav{display:flex;gap:22px}
 header a{text-decoration:none}
+header .menu{display:flex;align-items:center;gap:28px;flex-wrap:wrap;justify-content:flex-end;row-gap:10px}
+.members{display:flex;align-items:center;gap:8px;padding-left:22px;border-left:1px solid #EEF3EF40}
+.members span{opacity:.65;font-size:12px;margin-right:4px}
+.members a{border:1px solid var(--water);border-radius:99px;padding:2px 14px;background:#0C1B24b3;white-space:nowrap}
+.members a:hover{border-color:var(--rice);color:var(--rice)}
 #journey{height:1100vh;position:relative}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -75,11 +80,11 @@ dl{display:grid;grid-template-columns:9em 1fr;gap:14px 24px}
 dt{font-weight:700}
 #join{background:var(--rice);color:var(--deep);max-width:none}
 #join p{max-width:32em;margin-bottom:28px}
-@media(max-width:760px){.scene .chips{display:none}#rail{display:none}.topics,.people,dl{grid-template-columns:1fr}.shot{aspect-ratio:1}header nav{gap:12px}header .home{display:none}header{justify-content:flex-end}#skip{bottom:6vh}.scene{bottom:15vh}}
+@media(max-width:760px){.scene .chips{display:none}#rail{display:none}.topics,.people,dl{grid-template-columns:1fr}.shot{aspect-ratio:1}header nav{gap:12px}header .home{display:none}header{justify-content:flex-end}.members{border:0;padding:0}.members span{display:none}#skip{bottom:6vh}.scene{bottom:15vh}}
 </style>
 </head>
 <body>
-<header><a class="home" href="#journey">농촌계획 및 자원공학 실험실</a><nav><a href="#research">연구 주제</a><a href="#people">구성원</a><a href="#join">찾아오기</a></nav></header>
+<header><a class="home" href="#journey">농촌계획 및 자원공학 실험실</a><div class="menu"><nav aria-label="소개"><a href="#research">연구 주제</a><a href="#people">구성원</a><a href="#join">찾아오기</a></nav><nav class="members" aria-label="연구실원 전용"><span>연구실원</span><a href="https://imgyeonggyu12-create.github.io/lab-attendance/">출석부</a><a href="https://imgyeonggyu12-create.github.io/lab-notes/">연구노트</a></nav></div></header>
 
 <div id="journey"><div id="stage">
   <canvas id="map" aria-hidden="true"></canvas>
