@@ -87,13 +87,14 @@ dt{font-weight:700}
 #join{background:var(--rice);color:var(--deep);max-width:none}
 #join p{max-width:32em;margin-bottom:28px}
 @media(max-width:760px){.scene .chips{display:none}#rail{display:none}.topics,.people .group,dl{grid-template-columns:1fr}.shot{aspect-ratio:1}header nav{gap:12px}header .home{display:none}header{justify-content:flex-end}.members{border:0;padding:0}#skip{bottom:calc(5vh + 56px)}.scene{bottom:15vh}}
-#ride{position:fixed;z-index:25;right:3vw;bottom:5vh;display:flex;gap:8px;font-size:14px}
+#ride{align-items:center;position:fixed;z-index:25;right:3vw;bottom:5vh;display:flex;gap:8px;font-size:14px}
 #ride button{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--water);background:#0C1B24e6;color:var(--paper);font:inherit;cursor:pointer}
 #ride button:hover{border-color:var(--rice);color:var(--rice)}
 #ride button[hidden]{display:none}
 #ride svg{width:12px;height:12px;fill:currentColor}
 #ride #play[aria-pressed="true"]{background:var(--rice);border-color:var(--rice);color:var(--deep)}
-@media(max-width:760px){#ride button{width:44px;padding:0;justify-content:center;font-size:0;gap:0}}
+#ride #speed{width:36px;height:36px;padding:0;justify-content:center;font-size:12px;font-variant-numeric:tabular-nums}
+@media(max-width:760px){#ride{gap:6px}#ride button{width:44px;padding:0;justify-content:center;font-size:0;gap:0}#ride #speed{font-size:12px}}
 </style>
 </head>
 <body>
@@ -187,6 +188,7 @@ dt{font-weight:700}
 
 <div id="ride">
   <button type="button" id="toTop" aria-label="맨 위로" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11.500 7 8 7 8 11 4 11 4 7 .5 7Z"/></svg>맨 위로</button>
+  <button type="button" id="speed" aria-label="자동 보기 속도 1배속, 눌러서 변경">×1</button>
   <button type="button" id="play" aria-label="자동 보기" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 11 6 2 11Z"/></svg><span>자동 보기</span></button>
 </div>
 
@@ -677,7 +679,7 @@ if(pick) cv.addEventListener('click', e => {
   function step(t){
     const dt = last ? Math.min((t - last)/1000, .05) : 0; last = t;
     // 지도 구간은 초당 화면 높이의 20%, 글을 읽는 구간은 12%
-    pos += innerHeight * (pos < journey.offsetTop + journey.offsetHeight - innerHeight ? .2 : .12) * dt;
+    pos += innerHeight * (pos < journey.offsetTop + journey.offsetHeight - innerHeight ? .2 : .12) * rate * dt;
     scrollTo(0, Math.min(pos, end()));
     if(pos >= end()) return stop();
     raf = requestAnimationFrame(step);
@@ -687,6 +689,19 @@ if(pick) cv.addEventListener('click', e => {
     pos = scrollY; last = 0; set(true); raf = requestAnimationFrame(step);
   }
   play.onclick = () => raf ? stop() : start();
+  // 배속: 누를 때마다 1 → 1.5 → 2배속. 재생 중에도 바로 적용되고, 고른 값은 이 브라우저에 기억함
+  const speed = document.getElementById('speed'), RATES = [1, 1.5, 2];
+  let rate = 1;
+  try { const v = Number(localStorage.getItem('rideRate')); if(RATES.includes(v)) rate = v; } catch(e) {}
+  const showRate = () => {
+    speed.textContent = '×' + rate;
+    speed.setAttribute('aria-label', `자동 보기 속도 ${rate}배속, 눌러서 변경`);
+  };
+  speed.onclick = () => {
+    rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length]; showRate();
+    try { localStorage.setItem('rideRate', rate); } catch(e) {}
+  };
+  showRate();
   top.onclick = () => { stop(); scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
   // 직접 스크롤하거나 화면을 누르면 자동 보기를 멈춤
   const onRide = e => e.target.closest && e.target.closest('#ride');
