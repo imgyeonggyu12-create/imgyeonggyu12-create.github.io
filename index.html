@@ -18,7 +18,6 @@ header nav{display:flex;gap:22px}
 header a{text-decoration:none}
 header .menu{display:flex;align-items:center;gap:28px;flex-wrap:wrap;justify-content:flex-end;row-gap:10px}
 .members{display:flex;align-items:center;gap:8px;padding-left:22px;border-left:1px solid #EEF3EF40}
-.members span{opacity:.65;font-size:12px;margin-right:4px}
 .members a{border:1px solid var(--water);border-radius:99px;padding:2px 14px;background:#0C1B24b3;white-space:nowrap}
 .members a:hover{border-color:var(--rice);color:var(--rice)}
 #journey{height:1100vh;position:relative}
@@ -59,7 +58,7 @@ h1.en+.sub{animation:appear .9s .75s both}
 #bar{position:absolute;left:0;top:0;height:2px;width:100%;background:var(--rice);transform-origin:0 50%;transform:scaleX(0);z-index:21}
 #scale i{display:block;height:6px;border:solid var(--paper);border-width:0 1px 1px;margin-bottom:3px}
 #attr{position:absolute;right:8px;bottom:4px;font-size:10px;opacity:.65;z-index:5}
-#skip{position:absolute;right:3vw;bottom:5vh;z-index:5;font-size:14px;text-decoration:none;border-bottom:1px solid var(--rice)}
+#skip{position:absolute;right:3vw;bottom:calc(5vh + 56px);z-index:5;font-size:14px;text-decoration:none;border-bottom:1px solid var(--rice)}
 main #research{max-width:1380px}
 main section{padding:clamp(80px,12vh,150px) 6vw;max-width:1240px;margin:auto}
 main h2{font-size:clamp(30px,4.4vw,58px);line-height:1.15;letter-spacing:-.03em;margin-bottom:46px}
@@ -80,11 +79,18 @@ dl{display:grid;grid-template-columns:9em 1fr;gap:14px 24px}
 dt{font-weight:700}
 #join{background:var(--rice);color:var(--deep);max-width:none}
 #join p{max-width:32em;margin-bottom:28px}
-@media(max-width:760px){.scene .chips{display:none}#rail{display:none}.topics,.people,dl{grid-template-columns:1fr}.shot{aspect-ratio:1}header nav{gap:12px}header .home{display:none}header{justify-content:flex-end}.members{border:0;padding:0}.members span{display:none}#skip{bottom:6vh}.scene{bottom:15vh}}
+@media(max-width:760px){.scene .chips{display:none}#rail{display:none}.topics,.people,dl{grid-template-columns:1fr}.shot{aspect-ratio:1}header nav{gap:12px}header .home{display:none}header{justify-content:flex-end}.members{border:0;padding:0}#skip{bottom:calc(5vh + 56px)}.scene{bottom:15vh}}
+#ride{position:fixed;z-index:25;right:3vw;bottom:5vh;display:flex;gap:8px;font-size:14px}
+#ride button{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--water);background:#0C1B24e6;color:var(--paper);font:inherit;cursor:pointer}
+#ride button:hover{border-color:var(--rice);color:var(--rice)}
+#ride button[hidden]{display:none}
+#ride svg{width:12px;height:12px;fill:currentColor}
+#ride #play[aria-pressed="true"]{background:var(--rice);border-color:var(--rice);color:var(--deep)}
+@media(max-width:760px){#ride button{width:44px;padding:0;justify-content:center;font-size:0;gap:0}}
 </style>
 </head>
 <body>
-<header><a class="home" href="#journey">농촌계획 및 자원공학 실험실</a><div class="menu"><nav aria-label="소개"><a href="#research">연구 주제</a><a href="#people">구성원</a><a href="#join">찾아오기</a></nav><nav class="members" aria-label="연구실원 전용"><span>연구실원</span><a href="https://imgyeonggyu12-create.github.io/lab-attendance/">출석부</a><a href="https://imgyeonggyu12-create.github.io/lab-notes/">연구노트</a></nav></div></header>
+<header><a class="home" href="#journey">농촌계획 및 자원공학 실험실</a><div class="menu"><nav aria-label="소개"><a href="#research">연구 주제</a><a href="#people">구성원</a><a href="#join">찾아오기</a></nav><nav class="members" aria-label="연구실원 전용"><a href="https://imgyeonggyu12-create.github.io/lab-attendance/">출석부</a><a href="https://imgyeonggyu12-create.github.io/lab-notes/">연구노트</a></nav></div></header>
 
 <div id="journey"><div id="stage">
   <canvas id="map" aria-hidden="true"></canvas>
@@ -168,6 +174,11 @@ dt{font-weight:700}
   <dl><dt>위치</dt><dd>(28644) 충북 청주시 서원구 충대로 1, 충북대학교 S21-5동 208호</dd><dt>전화</dt><dd><a href="tel:+82432612574">043-261-2574</a></dd><dt>이메일</dt><dd><a href="mailto:sanghyunsnu@gmail.com">sanghyunsnu@gmail.com</a></dd></dl>
 </div></section>
 </main>
+
+<div id="ride">
+  <button type="button" id="toTop" aria-label="맨 위로" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 11.500 7 8 7 8 11 4 11 4 7 .5 7Z"/></svg>맨 위로</button>
+  <button type="button" id="play" aria-label="자동 보기" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 11 6 2 11Z"/></svg><span>자동 보기</span></button>
+</div>
 
 <script src="config.js"></script>
 <script>
@@ -637,6 +648,44 @@ if(pick) cv.addEventListener('click', e => {
   const [lat,lon] = unmerc(view.c[0]+(e.clientX-r.left-W/2)/n, view.c[1]+(e.clientY-r.top-H/2)/n);
   prompt('CONFIG.target 에 넣을 값', `[${lat.toFixed(5)}, ${lon.toFixed(5)}]`);
 });
+</script>
+<script>
+// 자동 보기(천천히 아래로 스크롤)와 맨 위로
+(() => {
+  const play = document.getElementById('play'), top = document.getElementById('toTop');
+  const icon = play.querySelector('path'), label = play.querySelector('span');
+  const journey = document.getElementById('journey');
+  const end = () => document.documentElement.scrollHeight - innerHeight;
+  let raf = 0, pos = 0, last = 0;
+  function set(on){
+    play.setAttribute('aria-pressed', on);
+    label.textContent = on ? '일시정지' : '자동 보기';
+    play.setAttribute('aria-label', label.textContent);
+    icon.setAttribute('d', on ? 'M2 1h3v10H2ZM7 1h3v10H7Z' : 'M2 1 11 6 2 11Z');
+  }
+  function stop(){ if(!raf) return; cancelAnimationFrame(raf); raf = 0; set(false); }
+  function step(t){
+    const dt = last ? Math.min((t - last)/1000, .05) : 0; last = t;
+    // 지도 구간은 초당 화면 높이의 20%, 글을 읽는 구간은 12%
+    pos += innerHeight * (pos < journey.offsetTop + journey.offsetHeight - innerHeight ? .2 : .12) * dt;
+    scrollTo(0, Math.min(pos, end()));
+    if(pos >= end()) return stop();
+    raf = requestAnimationFrame(step);
+  }
+  function start(){
+    if(scrollY >= end() - 2) scrollTo(0, 0);
+    pos = scrollY; last = 0; set(true); raf = requestAnimationFrame(step);
+  }
+  play.onclick = () => raf ? stop() : start();
+  top.onclick = () => { stop(); scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+  // 직접 스크롤하거나 화면을 누르면 자동 보기를 멈춤
+  const onRide = e => e.target.closest && e.target.closest('#ride');
+  addEventListener('wheel', stop, {passive:true});
+  ['touchstart','pointerdown'].forEach(n => addEventListener(n, e => { if(!onRide(e)) stop(); }, {passive:true}));
+  addEventListener('keydown', e => { if(!(onRide(e) && (e.key === ' ' || e.key === 'Enter'))) stop(); });
+  const show = () => { top.hidden = scrollY < innerHeight; };
+  addEventListener('scroll', show, {passive:true}); show();
+})();
 </script>
 </body>
 </html>
