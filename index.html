@@ -69,17 +69,21 @@ main h2{font-size:clamp(30px,4.4vw,58px);line-height:1.15;letter-spacing:-.03em;
 .src{margin-top:40px;font-size:12px;opacity:.65}
 #people{background:var(--paper);color:var(--deep);max-width:none}
 #people>div,#join>div{max-width:1100px;margin:auto}
-.people{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 28px}
-.people li{border-top:2px solid var(--deep);padding-top:20px}
-.people h3{font-size:clamp(34px,4.4vw,56px);letter-spacing:-.02em;line-height:1.2;margin:4px 0 16px}
-.people p+p{margin-top:14px}
-.people .role{font-weight:700}
+.people{margin-top:8px}
+.people .group{display:grid;grid-template-columns:180px minmax(0,1fr);gap:12px 28px;border-top:2px solid var(--deep);padding:24px 0 28px}
+.people .group>h3{font-size:16px;font-weight:700;margin:0;line-height:1.5;padding-top:6px}
+.people ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px 28px}
+.people h4{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em;line-height:1.25;margin:0}
+.people li:has(a){grid-column:1/-1}
+.people .lead ul{display:block}
+.people .lead h4{font-size:clamp(34px,4.4vw,56px);margin-bottom:14px}
+.people p{margin-top:10px}
 .people a,#join dd a{overflow-wrap:anywhere;text-underline-offset:4px}
 dl{display:grid;grid-template-columns:9em 1fr;gap:14px 24px}
 dt{font-weight:700}
 #join{background:var(--rice);color:var(--deep);max-width:none}
 #join p{max-width:32em;margin-bottom:28px}
-@media(max-width:760px){.scene .chips{display:none}#rail{display:none}.topics,.people,dl{grid-template-columns:1fr}.shot{aspect-ratio:1}header nav{gap:12px}header .home{display:none}header{justify-content:flex-end}.members{border:0;padding:0}#skip{bottom:calc(5vh + 56px)}.scene{bottom:15vh}}
+@media(max-width:760px){.scene .chips{display:none}#rail{display:none}.topics,.people .group,dl{grid-template-columns:1fr}.shot{aspect-ratio:1}header nav{gap:12px}header .home{display:none}header{justify-content:flex-end}.members{border:0;padding:0}#skip{bottom:calc(5vh + 56px)}.scene{bottom:15vh}}
 #ride{position:fixed;z-index:25;right:3vw;bottom:5vh;display:flex;gap:8px;font-size:14px}
 #ride button{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--water);background:#0C1B24e6;color:var(--paper);font:inherit;cursor:pointer}
 #ride button:hover{border-color:var(--rice);color:var(--rice)}
@@ -101,7 +105,7 @@ dt{font-weight:700}
   <div id="bar" aria-hidden="true"></div>
   <div class="scene" data-a="0" data-b=".11">
     <h1 class="en"><span class="l"><span>Rural Planning</span></span> <span class="l"><span>&amp; Resource</span></span> <span class="l"><span>Engineering Lab</span></span></h1>
-    <p class="sub">충북대학교 농촌계획 및 자원공학 실험실. 아래로 스크롤하면 연구실까지 들어갑니다.</p>
+    <p class="sub">농촌계획 및 자원공학 실험실. 아래로 스크롤하면 연구실까지 들어갑니다.</p>
   </div>
   <div class="scene" data-a=".15" data-b=".30">
     <h2>충청북도 청주에서<br>농촌을 읽습니다</h2>
@@ -163,10 +167,13 @@ dt{font-weight:700}
 </section>
 <section id="people"><div>
   <h2>함께하는 사람들</h2>
-  <ul class="people">
-    <li><p class="role">지도교수</p><h3>이상현</h3><p>부교수, 공학박사<br>충북대학교 농업생명환경대학 지역건설공학과</p><p><a href="mailto:sanghyunsnu@gmail.com">sanghyunsnu@gmail.com</a><br><a href="tel:+82432612574">043-261-2574</a></p></li>
-    <li><p class="role">석사과정</p><h3>임경규</h3><p>연구원<br>농촌계획 및 자원공학 실험실</p><p><a href="mailto:imgyeonggyu@chungbuk.ac.kr">imgyeonggyu@chungbuk.ac.kr</a></p></li>
-  </ul>
+  <div class="people">
+    <div class="group lead"><h3>지도교수</h3><ul><li><h4>이상현</h4><p>부교수, 공학박사<br>충북대학교 농업생명환경대학 지역건설공학과</p><p><a href="mailto:sanghyunsnu@gmail.com">sanghyunsnu@gmail.com</a><br><a href="tel:+82432612574">043-261-2574</a></p></li></ul></div>
+    <div class="group"><h3>박사후연구원</h3><ul><li><h4>리재웅</h4></li><li><h4>취뤼</h4></li></ul></div>
+    <div class="group"><h3>박사과정</h3><ul><li><h4>김진성</h4></li><li><h4>이보현</h4></li></ul></div>
+    <div class="group"><h3>석사과정</h3><ul><li><h4>임경규</h4><p><a href="mailto:imgyeonggyu@chungbuk.ac.kr">imgyeonggyu@chungbuk.ac.kr</a></p></li></ul></div>
+    <div class="group"><h3>학부연구생</h3><ul><li><h4>이용하</h4></li><li><h4>한요엘</h4></li><li><h4>김도윤</h4></li><li><h4>민홍범</h4></li><li><h4>김영준</h4></li></ul></div>
+  </div>
 </div></section>
 <section id="join"><div>
   <h2>208호의 문은<br>열려 있습니다</h2>
